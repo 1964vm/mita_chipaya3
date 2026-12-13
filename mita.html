@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mapas Chipaya — Ayllus (polígonos), Lauca (líneas), Centros Poblados (puntos)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/ol@v9.2.4/ol.css">
+<script src="https://cdn.jsdelivr.net/npm/ol@v9.2.4/dist/ol.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/proj4js/2.11.0/proj4.js"></script>
+<script>proj4.defs("EPSG:32719","+proj=utm +zone=19 +south +datum=WGS84 +units=m +no_defs"); ol.proj.proj4.register(proj4);</script>
+<style>
+body{font-family:Arial,sans-serif;margin:0;background:#f1f5f9;color:#0f172a}
+header{background:#0f172a;color:#fff;padding:18px 32px} header h1{margin:0;font-size:1.4rem} header p{margin:6px 0 0;color:#cbd5e1;font-size:.9rem}
+.tabs-nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px 32px 0}
+.tab-btn{border:1px solid #cbd5e1;background:#fff;padding:10px 16px;border-radius:20px;cursor:pointer;font-size:.95rem}
+.tab-btn.active{background:#1d4ed8;color:#fff;border-color:#1d4ed8}
+.container{padding:16px 32px 40px;max-width:1200px;margin:0 auto}
+.card{background:#fff;border-radius:8px;padding:20px;box-shadow:0 2px 8px rgba(0,0,0,.06);border:1px solid #e2e8f0}
+.tab-content{display:none} .tab-content.active{display:block}
+.map-controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.map-controls select{padding:8px;border-radius:6px;border:1px solid #cbd5e1}
+.btn-action{background:#1d4ed8;color:#fff;border:none;padding:9px 14px;border-radius:6px;cursor:pointer;text-decoration:none;display:inline-block}
+.btn-action.green{background:#15803d}
+.map-viewer{width:100%;height:520px;border-radius:6px;border:1px solid #cbd5e1;overflow:hidden;background:#e8e8e8}
+.note{font-size:.85rem;background:#fffbeb;border:1px solid #fde68a;padding:10px 12px;border-radius:6px;margin:10px 0}
+</style></head><body>
+<header><h1>Mapas Chipaya — Víctor Fredy Mita Quisbert</h1><p>Capas WMS · GeoServer geoserver.idesinde.com:8443/geoserver · Chipaya, Oruro, Bolivia</p></header>
+<nav class="tabs-nav">
+<button class="tab-btn active" onclick="openTab('tab-ayllus',this)">Ayllus (polígonos)</button>
+<button class="tab-btn" onclick="openTab('tab-lauca',this)">Lauca (líneas)</button>
+<button class="tab-btn" onclick="openTab('tab-centros',this)">Centros Poblados (puntos)</button>
+<button class="tab-btn" onclick="openTab('tab-agrupacion',this)">Agrupación de capas (polígonos - líneas - puntos)</button>
+</nav>
+<main class="container">
+<section id="tab-ayllus" class="card tab-content active">
+<h2>Ayllus (polígonos) — Chipaya</h2><p>Ayllus (polígonos) de Chipaya.</p>
+<div class="map-controls">
+<label>Mapa base: <select onchange="changeBasemap('tab-ayllus',this.value)"><option value="esri-street" selected>Esri World Street Map</option><option value="esri-sat">Esri Satelital</option><option value="esri-topo">Esri World Topo Map</option></select></label>
+<button class="btn-action" onclick="zoomBolivia('tab-ayllus')">Ver Bolivia</button>
+<button class="btn-action" onclick="zoomChipaya('tab-ayllus')">Centrar Chipaya</button>
+<button class="btn-action" onclick="refreshLayer('tab-ayllus')">Actualizar capa</button>
+</div>
+<div id="map-tab-ayllus" class="map-viewer"></div>
+<div style="margin-top:12px;"><a class="btn-action green" style="display:inline-block;text-decoration:none;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3AAyllus&outputFormat=shape-zip&srsName=EPSG:4326">⬇ Ayllus — Shapefile .zip (.shp .shx .dbf .prj .cpg)</a> <a class="btn-action" style="display:inline-block;text-decoration:none;background:#0e7490;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3AAyllus&outputFormat=application/json&srsName=EPSG:4326">⬇ Ayllus — GeoJSON</a> <a class="btn-action" style="display:inline-block;text-decoration:none;background:#475569;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3AAyllus&outputFormat=csv&srsName=EPSG:4326">⬇ Ayllus — CSV</a></div>
+</section>
+<section id="tab-lauca" class="card tab-content">
+<h2>Lauca (líneas) — Chipaya</h2><p>Río Lauca (líneas) en el área de Chipaya.</p>
+<div class="map-controls">
+<label>Mapa base: <select onchange="changeBasemap('tab-lauca',this.value)"><option value="esri-street" selected>Esri World Street Map</option><option value="esri-sat">Esri Satelital</option><option value="esri-topo">Esri World Topo Map</option></select></label>
+<button class="btn-action" onclick="zoomBolivia('tab-lauca')">Ver Bolivia</button>
+<button class="btn-action" onclick="zoomChipaya('tab-lauca')">Centrar Chipaya</button>
+<button class="btn-action" onclick="refreshLayer('tab-lauca')">Actualizar capa</button>
+</div>
+<div id="map-tab-lauca" class="map-viewer"></div>
+<div style="margin-top:12px;"><a class="btn-action green" style="display:inline-block;text-decoration:none;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3ALauca&outputFormat=shape-zip&srsName=EPSG:4326">⬇ Lauca — Shapefile .zip (.shp .shx .dbf .prj .cpg)</a> <a class="btn-action" style="display:inline-block;text-decoration:none;background:#0e7490;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3ALauca&outputFormat=application/json&srsName=EPSG:4326">⬇ Lauca — GeoJSON</a> <a class="btn-action" style="display:inline-block;text-decoration:none;background:#475569;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3ALauca&outputFormat=csv&srsName=EPSG:4326">⬇ Lauca — CSV</a></div>
+</section>
+<section id="tab-centros" class="card tab-content">
+<h2>Centros Poblados (puntos) — Chipaya</h2>
+<div class="map-controls">
+<label>Mapa base: <select onchange="changeBasemap('tab-centros',this.value)"><option value="esri-street" selected>Esri World Street Map</option><option value="esri-sat">Esri Satelital</option><option value="esri-topo">Esri World Topo Map</option></select></label>
+<button class="btn-action" onclick="zoomCentrosNativo('tab-centros')">Acercar a Centros (bbox nativo)</button>
+<button class="btn-action" style="background:#475569;" onclick="zoomBolivia('tab-centros')">Ver toda Bolivia (por si los puntos están fuera del bbox)</button>
+<button class="btn-action" onclick="refreshLayer('tab-centros')">Actualizar capa</button>
+</div>
+<div id="map-tab-centros" class="map-viewer"></div>
+<div style="margin-top:12px;"><a class="btn-action green" style="display:inline-block;text-decoration:none;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3ACentros%20Poblados&outputFormat=shape-zip&srsName=EPSG:4326">⬇ Centros Poblados — Shapefile .zip (.shp .shx .dbf .prj .cpg)</a> <a class="btn-action" style="display:inline-block;text-decoration:none;background:#0e7490;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3ACentros%20Poblados&outputFormat=application/json&srsName=EPSG:4326">⬇ Centros Poblados — GeoJSON</a> <a class="btn-action" style="display:inline-block;text-decoration:none;background:#475569;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3ACentros%20Poblados&outputFormat=csv&srsName=EPSG:4326">⬇ Centros Poblados — CSV</a></div>
+</section>
+<section id="tab-agrupacion" class="card tab-content">
+<h2>Agrupación de capas (polígonos - líneas - puntos)</h2><p>Ayllus (polígonos) + Lauca (líneas) + Centros Poblados (puntos) juntos. <b>Nota:</b> Centros Poblados (puntos) está en reparación en GeoServer, así que en Agrupación se ven Ayllus + Lauca mientras se repara Centros.</p>
+<div class="map-controls">
+<label>Mapa base: <select onchange="changeBasemap('tab-agrupacion',this.value)"><option value="esri-street" selected>Esri World Street Map</option><option value="esri-sat">Esri Satelital</option><option value="esri-topo">Esri World Topo Map</option></select></label>
+<button class="btn-action" onclick="zoomCentrosNativo('tab-agrupacion')">Acercar a Centros (bbox nativo)</button>
+<button class="btn-action" onclick="zoomChipaya('tab-agrupacion')">Centrar Chipaya</button>
+<button class="btn-action" onclick="refreshLayer('tab-agrupacion')">Actualizar capa</button>
+</div>
+<div id="map-tab-agrupacion" class="map-viewer"></div>
+<div style="margin-top:12px;"><a class="btn-action green" style="display:inline-block;text-decoration:none;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3AAyllus&outputFormat=shape-zip&srsName=EPSG:4326">⬇ Ayllus — Shapefile .zip (.shp .shx .dbf .prj .cpg)</a> <a class="btn-action" style="display:inline-block;text-decoration:none;background:#0e7490;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3AAyllus&outputFormat=application/json&srsName=EPSG:4326">⬇ Ayllus — GeoJSON</a> <a class="btn-action" style="display:inline-block;text-decoration:none;background:#475569;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3AAyllus&outputFormat=csv&srsName=EPSG:4326">⬇ Ayllus — CSV</a><br><br><a class="btn-action green" style="display:inline-block;text-decoration:none;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3ALauca&outputFormat=shape-zip&srsName=EPSG:4326">⬇ Lauca — Shapefile .zip (.shp .shx .dbf .prj .cpg)</a> <a class="btn-action" style="display:inline-block;text-decoration:none;background:#0e7490;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3ALauca&outputFormat=application/json&srsName=EPSG:4326">⬇ Lauca — GeoJSON</a> <a class="btn-action" style="display:inline-block;text-decoration:none;background:#475569;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3ALauca&outputFormat=csv&srsName=EPSG:4326">⬇ Lauca — CSV</a><br><br><a class="btn-action green" style="display:inline-block;text-decoration:none;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3ACentros%20Poblados&outputFormat=shape-zip&srsName=EPSG:4326">⬇ Centros Poblados — Shapefile .zip (.shp .shx .dbf .prj .cpg)</a> <a class="btn-action" style="display:inline-block;text-decoration:none;background:#0e7490;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3ACentros%20Poblados&outputFormat=application/json&srsName=EPSG:4326">⬇ Centros Poblados — GeoJSON</a> <a class="btn-action" style="display:inline-block;text-decoration:none;background:#475569;" href="https://geoserver.idesinde.com:8443/geoserver/mita/wfs?service=WFS&version=1.1.0&request=GetFeature&typeName=mita%3ACentros%20Poblados&outputFormat=csv&srsName=EPSG:4326">⬇ Centros Poblados — CSV</a></div>
+</section>
+<section class="card" style="margin-top:16px;"><h2>Nota sobre descargas y CORS</h2>
+<p>GeoServer no envía cabeceras CORS, por eso la v18 con fetch() decía “Failed to fetch”. En esta versión no hay fetch ni iframes: los mapas usan solo WMS por imagen y las descargas son enlaces directos. Si un .zip sigue saliendo “no es válida”, usa el enlace GeoJSON y en QGIS expórtalo a Shapefile.</p></section>
+</main>
+<script>
+const WMS='https://geoserver.idesinde.com:8443/geoserver/mita/wms';
+const maps={}, baseLayers={}, wmsLayers={}, created={};
+function makeBasemaps(){ return {
+ 'esri-street': new ol.layer.Tile({source:new ol.source.XYZ({url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}',attributions:'Tiles © Esri'}),visible:true}),
+ 'esri-sat': new ol.layer.Tile({source:new ol.source.XYZ({url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',attributions:'Tiles © Esri'}),visible:false}),
+ 'esri-topo': new ol.layer.Tile({source:new ol.source.XYZ({url:'https://server.arcgisonline.com/ArcGIS/rest/services/World_Topo_Map/MapServer/tile/{z}/{y}/{x}',attributions:'Tiles © Esri'}),visible:false})
+}; }
+function openTab(tabId,btn){ document.querySelectorAll('.tab-content').forEach(function(e){ e.classList.remove('active'); }); document.querySelectorAll('.tab-btn').forEach(function(b){ b.classList.remove('active'); }); document.getElementById(tabId).classList.add('active'); if(btn) btn.classList.add('active'); ensureMap(tabId); }
+function ensureMap(tabId){ if(created[tabId]){ setTimeout(function(){ maps[tabId].updateSize(); },60); return; } created[tabId]=true; createMap(tabId); }
+function wmsLayer(name){ return new ol.layer.Image({source:new ol.source.ImageWMS({url:WMS,params:{'LAYERS':name,'VERSION':'1.1.0','TRANSPARENT':true},serverType:'geoserver',ratio:1})}); }
+function centrosWMS4326(){ return new ol.layer.Image({source:new ol.source.ImageWMS({url:WMS,params:{'LAYERS':'mita:Centros Poblados','VERSION':'1.3.0','CRS':'EPSG:4326','TRANSPARENT':true},serverType:'geoserver',ratio:1,projection:'EPSG:4326'})}); }
+function centrosWMS32719(){ return new ol.layer.Image({source:new ol.source.ImageWMS({url:WMS,params:{'LAYERS':'mita:Centros Poblados','VERSION':'1.1.0','TRANSPARENT':true},serverType:'geoserver',ratio:1,projection:'EPSG:32719'})}); }
+function createMap(tabId){
+ const bases=makeBasemaps(); baseLayers[tabId]=bases;
+ const layers=[bases['esri-street'],bases['esri-sat'],bases['esri-topo']];
+ const wl=[];
+ if(tabId==='tab-centros'){ const b=centrosWMS32719(); const c=centrosWMS4326(); layers.push(b,c); wl.push(b,c); }
+ else if(tabId==='tab-lauca'){ const w=wmsLayer('mita:Lauca'); layers.push(w); wl.push(w); }
+ else if(tabId==='tab-ayllus'){ const w=wmsLayer('mita:Ayllus'); layers.push(w); wl.push(w); }
+ else if(tabId==='tab-agrupacion'){ const a=wmsLayer('mita:Ayllus'); const l=wmsLayer('mita:Lauca'); const c=centrosWMS32719(); const d=centrosWMS4326(); layers.push(a,l,c,d); wl.push(a,l,c,d); }
+ wmsLayers[tabId]=wl;
+ const map=new ol.Map({target:'map-'+tabId,layers:layers,view:new ol.View({center:ol.proj.fromLonLat([-64,-16.5]),zoom:6})});
+ maps[tabId]=map;
+ setTimeout(function(){ map.updateSize(); if(tabId==='tab-centros'||tabId==='tab-agrupacion') zoomChipaya(tabId); else zoomBolivia(tabId); },100);
+}
+function changeBasemap(tabId,key){ Object.entries(baseLayers[tabId]).forEach(function(e){ e[1].setVisible(e[0]===key); }); }
+function zoomBolivia(tabId){ const e=ol.proj.transformExtent([-70.5,-22.9,-57.4,-9.6],'EPSG:4326','EPSG:3857'); maps[tabId].getView().fit(e,{padding:[20,20,20,20],duration:300}); }
+function zoomChipaya(tabId){ const e=ol.proj.transformExtent([-69.4,-20.4,-67.0,-18.0],'EPSG:4326','EPSG:3857'); maps[tabId].getView().fit(e,{padding:[20,20,20,20],duration:300}); }
+function zoomCentrosNativo(tabId){ const e3857=ol.proj.transformExtent([590000,7884000,615000,7895000],'EPSG:32719','EPSG:3857'); maps[tabId].getView().fit(e3857,{padding:[40,40,40,40],duration:400}); }
+function refreshLayer(tabId){ ensureMap(tabId); (wmsLayers[tabId]||[]).forEach(function(l){ const s=l.getSource(); if(s && s.updateParams) s.updateParams({'TIME':Date.now()}); if(s && s.refresh) s.refresh(); }); setTimeout(function(){ maps[tabId].updateSize(); },100); }
+ensureMap('tab-ayllus');
+</script></body></html>
